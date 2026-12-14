@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layers, bottom to top:
+     video_full    full-screen video, under the WebView (the page is transparent while it plays);
+                   black background, so pictures that are not 16:9 get black bars;
+     web           the interface (the shared web app);
+     video_preview small video over the WebView (Live TV preview), placed by the page. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/viptv_bg">
+
+    <androidx.media3.ui.PlayerView
+        android:id="@+id/video_full"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#000000"
+        android:focusable="false"
+        android:visibility="gone"
+        app:shutter_background_color="#000000"
+        app:surface_type="surface_view"
+        app:use_controller="false" />
+
+    <WebView
+        android:id="@+id/web"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:focusable="true"
+        android:focusableInTouchMode="true" />
+
+    <androidx.media3.ui.PlayerView
+        android:id="@+id/video_preview"
+        android:layout_width="1px"
+        android:layout_height="1px"
+        android:layout_gravity="top|start"
+        android:background="#000000"
+        android:focusable="false"
+        android:visibility="gone"
+        app:shutter_background_color="#000000"
+        app:surface_type="surface_view"
+        app:use_controller="false" />
+</FrameLayout>

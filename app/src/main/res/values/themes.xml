@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="viptv_bg">#3B3D41</color>
+    <color name="viptv_icon_bg">#F4EFE3</color>
+
+    <style name="Theme.VIPTV" parent="android:Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@color/viptv_bg</item>
+        <item name="android:colorBackground">@color/viptv_bg</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>

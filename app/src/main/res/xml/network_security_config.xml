@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Playlists, channels and guides are the user's own sources and are often served over plain
+     HTTP: cleartext is allowed. The "HTTPS only" setting of the app still applies. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
