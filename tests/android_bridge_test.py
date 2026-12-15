@@ -9,6 +9,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 from playwright.sync_api import sync_playwright
 
+# Windows consoles default to a legacy code page that cannot print '−' or '›'.
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+
 APP = pathlib.Path(__file__).resolve().parents[1] / 'app' / 'src' / 'main' / 'assets'
 NOW = int(time.time())
 
@@ -90,7 +95,7 @@ class Fake(BaseHTTPRequestHandler):
             'get_vod_streams': [{'stream_id': i, 'name': 'Film %02d' % i, 'category_id': '10', 'container_extension': 'mkv'} for i in range(1, 4)],
             'get_vod_info': {'info': {'plot': 'Trama', 'duration': '01:52:00'}},
             'get_series_categories': [{'category_id': '20', 'category_name': 'Serie'}], 'get_series': [{'series_id': 300, 'name': 'Show', 'category_id': '20'}],
-            'get_series_info': {'info': {}, 'episodes': {str(n): [{'id': '9%02d1' % n, 'title': 'S%d E1' % n, 'episode_num': 1, 'container_extension': 'mkv', 'info': {}}] for n in range(1, 13)}} if q.get('series_id') == '301' else {'info': {}, 'episodes': {'1': [{'id': '4001', 'title': 'Primo film', 'episode_num': 1, 'container_extension': 'mkv', 'info': {}}, {'id': '4002', 'title': 'Secondo film', 'episode_num': 2, 'container_extension': 'mkv', 'info': {}}]}} if q.get('series_id') == '302' else {'info': {'plot': 'Trama della serie', 'genre': 'Drama'}, 'episodes': {
+            'get_series_info': {'info': {}, 'episodes': {str(n): [{'id': '9%02d1' % n, 'title': 'S%d E1' % n, 'episode_num': 1, 'container_extension': 'mkv', 'info': {}}] for n in range(1, 13)}} if q.get('series_id') == '301' else {'info': {}, 'episodes': {'1': [{'id': '4001', 'title': 'First film', 'episode_num': 1, 'container_extension': 'mkv', 'info': {}}, {'id': '4002', 'title': 'Second film', 'episode_num': 2, 'container_extension': 'mkv', 'info': {}}]}} if q.get('series_id') == '302' else {'info': {'plot': 'Series plot', 'genre': 'Drama'}, 'episodes': {
                 '1': [{'id': '3001', 'title': 'Pilot', 'episode_num': 1, 'container_extension': 'mkv', 'info': {'plot': 'Primo', 'duration_secs': 2700}},
                       {'id': '3002', 'title': 'Second', 'episode_num': 2, 'container_extension': 'mkv', 'info': {}}],
                 '2': [{'id': '3101', 'title': 'Ritorno', 'episode_num': 1, 'container_extension': 'mkv', 'info': {}}]}},
@@ -380,7 +385,7 @@ with sync_playwright() as p:
     page.evaluate("VIPTVUI.go('series-detail', { item: { series_id: 300, name: 'Show', category_id: '20' } })")
     wait_for("document.querySelectorAll('#episodeList .ep-card').length === 2")
     assert 'Pilot' in focused() and '45 min' in focused() and 'Primo' in focused(), focused()
-    assert page.inner_text('#seriesPlot') == 'Trama della serie' and 'Drama' in page.inner_text('#seriesMeta')
+    assert page.inner_text('#seriesPlot') == 'Series plot' and 'Drama' in page.inner_text('#seriesMeta')
     key('ArrowRight', 150)
     assert 'Second' in focused()
     key('ArrowUp', 150)

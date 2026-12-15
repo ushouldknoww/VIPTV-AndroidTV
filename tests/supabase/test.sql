@@ -35,7 +35,7 @@ select string_agg(r ->> 'item', ',') as items_after_clear from jsonb_array_eleme
 -- another user cannot see these rows; revoked device stops working
 set role authenticated;
 select set_config('request.jwt.claim.sub', '22222222-2222-2222-2222-222222222222', false);
-select (public.viptv_device_register('Altro') ->> 'token') as other \gset
+select (public.viptv_device_register('Other') ->> 'token') as other \gset
 select set_config('request.jwt.claim.sub', '', false);
 set role anon;
 select jsonb_array_length(public.viptv_pull(:'other', :scope, 0) -> 'items') as other_user_items;
